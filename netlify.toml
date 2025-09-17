@@ -1,0 +1,41 @@
+# Redirect the main domain to Neeley Fellows page
+[[redirects]]
+  from = "https://neeleyfellows.com/*"
+  to = "https://www.neeley.tcu.edu/Pathways-of-Distinction/Neeley-Fellows"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.neeleyfellows.com/*"
+  to = "https://www.neeley.tcu.edu/Pathways-of-Distinction/Neeley-Fellows"
+  status = 301
+  force = true
+
+# Redirect www subdomain to non-www
+[[redirects]]
+  from = "https://www.alumni.neeleyfellows.com/*"
+  to = "https://alumni.neeleyfellows.com/:splat"
+  status = 301
+  force = true
+
+# Keep the alumni subdomain pointing to our application
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  conditions = {Host = ["alumni.neeleyfellows.com"]}
+
+# Build settings
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Set environment variables
+[build.environment]
+  NODE_VERSION = "20"
+
+# Handle SPA routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
